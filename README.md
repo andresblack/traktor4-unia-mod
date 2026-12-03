@@ -10,6 +10,7 @@
 >
 > **Changes vs. upstream**
 > - **S5: FX panel no longer gets stuck open.** The screen combined the touch overlay with `mapping.state.showFX1-4`, which the S5 mapping does not declare; the expression became `undefined` (`Unable to assign [undefined] to bool`) and the panel kept its last value.
+> - **S5: master tempo knob moves 1 BPM per step**; hold Shift for fine (0.01 BPM) steps (upstream had it the other way round).
 > - **Pattern Player** is available again in the FX settings screen (Traktor 4.5 removed `app.traktor.settings.pro.plus.pattern_player`; a missing setting is now treated as enabled).
 > - **Browser icons** for the renamed `Beatport` / `Beatsource` nodes.
 > - **Installers:** `install-mac.command` (macOS, double-click; patches a copy named *Traktor Pro 4 UNIA*, backs up and can restore the stock qml) and `install-windows.ps1` (installs into `Resources64\qml`, the folder Traktor actually reads on Windows).

@@ -188,8 +188,10 @@ Rectangle {
         case "iTunes":
             return "../../../Shared/Images/Browser/Icons/iTunes.png"
         case "Beatport LINK":
+        case "Beatport":          // Traktor 4.5 renamed the node
             return "../../../Shared/Images/Browser/Icons/BeatportLINK.png"
         case "Beatsource LINK":
+        case "Beatsource":        // removed in Traktor 4.5, kept for older versions
             return "../../../Shared/Images/Browser/Icons/BeatsourceLINK.png"
         case "History":
             return "../../../Shared/Images/Browser/Icons/History.png"

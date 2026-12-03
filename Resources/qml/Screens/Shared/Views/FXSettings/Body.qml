@@ -30,7 +30,10 @@ Item {
     readonly property int delegateHeight: 27
     readonly property int macroEffectChar: 0x00B6
 
-    AppProperty { id: patternPlayerEnabled; path: "app.traktor.settings.pro.plus.pattern_player" }
+    // Traktor <= 4.4 gated Pattern Player behind this setting. Traktor 4.5 removed the setting (Pattern Player is
+    // always available), so the property reads as undefined there: treat anything but an explicit false as enabled.
+    AppProperty { id: patternPlayerSetting; path: "app.traktor.settings.pro.plus.pattern_player" }
+    readonly property bool patternPlayerEnabled: patternPlayerSetting.value !== false
     
     // Only create AppProperty path when unit and activeTab are valid (>= 1 for unit, >= 0 for activeTab)
     // Use a safe default path (fx unit 1, select 1) when values aren't ready to prevent crashes
@@ -423,7 +426,7 @@ Item {
 
                 else if (fxSettings.currentIndex == 4 && fxType) fxType.value = FxType.Single
                 else if (fxSettings.currentIndex == 7 && fxType) fxType.value = FxType.Group
-                else if (fxSettings.currentIndex == 10 && patternPlayerEnabled.value && fxType) fxType.value = FxType.PatternPlayer
+                else if (fxSettings.currentIndex == 10 && patternPlayerEnabled && fxType) fxType.value = FxType.PatternPlayer
 
                 else if (fxSettings.currentIndex == 16 && fxMode) fxMode.value = FxMode.TwoFxUnits
                 else if (fxSettings.currentIndex == 19 && fxMode) fxMode.value = FxMode.FourFxUnits

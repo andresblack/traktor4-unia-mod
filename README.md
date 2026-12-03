@@ -510,7 +510,9 @@ property int topRightState: 20    // stable bpm
 
 ## 4. Requirements & compatibility
 
-- **Host application:** Traktor Pro 4 (current Qt 6-based builds).
+- **Host application:** Traktor Pro 4 (current Qt 6-based builds). Checked against the stock QML of 4.0 and 4.5.x
+  (4.5.1 build 21, shown as "4.5.121"): the controller entry points the mod replaces did not change in 4.5. Traktor 4.5
+  removed the Pattern Player setting (it is always on) and renamed the Beatport/Beatsource LINK nodes; the mod handles both.
 - **Platform:** macOS and Windows should both work, but this port is primarily tested on macOS.
 - **Controllers:** Any of the devices listed above.
   They still appear as normal NI devices in Traktor.
@@ -545,7 +547,10 @@ The recommended way is to run UNIA MOD from a **copy** of the Traktor app.
 2. Navigate to the `Resources` folder in the UNIA MOD repository
 3. Copy the `Resources` folder contents to your Traktor copy:
    - **macOS**: Right-click `Traktor Pro 4 UNIA.app` → Show Package Contents → `Contents/Resources/`
-   - **Windows**: `C:\Program Files\Native Instruments\Traktor Pro 4 UNIA\Resources\`
+   - **Windows**: `C:\Program Files\Native Instruments\Traktor Pro 4 UNIA\Resources64\qml\`
+     On Windows Traktor reads `Resources64\qml`, **not** `Resources`: copy the *contents* of this repo's
+     `Resources\qml` into it. Easiest: run `.\install-windows.ps1 -MakeCopy` from an Administrator PowerShell
+     (it makes the copy, backs up the stock qml, and `.\install-windows.ps1 -Restore` puts it back).
 4. If prompted, choose to replace/merge existing files
 5. Launch your modified Traktor copy
 

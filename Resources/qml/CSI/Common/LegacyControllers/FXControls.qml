@@ -44,18 +44,7 @@ Module {
 
     MappingPropertyDescriptor { id: topPanel; path: propertiesPath + ".topFXOverlay"; type: MappingPropertyDescriptor.Boolean; value: false }
     MappingPropertyDescriptor { id: bottomPanel; path: propertiesPath + ".bottomPerformanceOverlay"; type: MappingPropertyDescriptor.Boolean; value: false }
-    // FX panel auto-hide (Traktor 4.5 port): shown while a FX knob is touched / FX button held, hidden 1 s after
-    // release. Driven explicitly instead of SwitchTimer -> DirectPropertyAdapter, which left the panel stuck open
-    // when its wire got disabled while the panel was showing.
-    property bool fxOverlayAllowed: active && showTopPanelOnTouch.value
-    property bool fxOverlayShown: false
-    function setFxOverlay(show) {
-        if (focusedPanel == "top") topPanel.value = show
-        else if (!show || footerPage.value == FooterPage.fx) bottomPanel.value = show
-        fxOverlayShown = show
-    }
-    Timer { id: fxOverlayHideTimer; interval: 1000; repeat: false; onTriggered: { if (fxOverlayShown) setFxOverlay(false) } }
-    onFxOverlayAllowedChanged: { if (!fxOverlayAllowed && fxOverlayShown) { fxOverlayHideTimer.stop(); setFxOverlay(false) } }
+    SwitchTimer { name: "fxOverlay"; resetTimeout: 1000 } //Do something to reset FX timers when you touch their fx assign buttons
 
     WiresGroup {
         enabled: active
@@ -167,12 +156,10 @@ Module {
                     "%surface%.fx.buttons.4"
                     ]
                 }
-                to: ButtonScriptAdapter {
-                    onPress: { fxOverlayHideTimer.stop(); setFxOverlay(true) }
-                    onRelease: { fxOverlayHideTimer.restart() }
-                    output: false
-                }
+                to: "fxOverlay.input"
             }
+            Wire { from: "fxOverlay.output"; to: DirectPropertyAdapter { path: topPanel.path } enabled: focusedPanel == "top" }
+            Wire { from: "fxOverlay.output"; to: DirectPropertyAdapter { path: bottomPanel.path } enabled: focusedPanel == "bottom" && footerPage.value == FooterPage.fx }
         }
     }
 }

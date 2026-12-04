@@ -368,38 +368,8 @@ Mapping {
     AppProperty { id: masterMode; path: "app.traktor.masterclock.mode" }
     AppProperty { id: clockBpm; path: "app.traktor.masterclock.tempo" }
 
-//------------------------------------------------------------------------------------------------------------------
-//  Deck focus
-//------------------------------------------------------------------------------------------------------------------
-    
-    //------------------------------------------------------------------------------------------------------------------
-    //  Deck focus
-    //------------------------------------------------------------------------------------------------------------------
-
-    Wire {
-        from: "s5.left.deck"
-        to: ButtonScriptAdapter {
-            onPress: {
-                if (left) {
-                    left.deckFocus = !left.deckFocus;
-                }
-            }
-            brightness: 1.0
-            color: (left && left.deckFocus) ? Color.White : Color.Blue
-        }
-    }
-
-    Wire {
-        from: "s5.right.deck"
-        to: ButtonScriptAdapter {
-            onPress: {
-                if (right) {
-                    right.deckFocus = !right.deckFocus;
-                }
-            }
-            brightness: 1.0
-            color: (right && right.deckFocus) ? Color.White : Color.Blue
-        }
-    }
+    // Deck button (A/C, B/D): handled by "deckButton" in S5Side.qml (toggle, Shift+Deck = FX settings, hold).
+    // The stock S5.qml also toggled deckFocus here; with both active every press switched the deck twice
+    // and the screen jumped back to the previous deck.
 
 }

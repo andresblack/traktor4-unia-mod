@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Installs (or removes) UNIA MOD into Traktor Pro 4 on Windows (tested against the 4.5.x QML layout).
+  Installs (or removes) UNIA MOD into Traktor Pro 4 on Windows (tested against the 4.5.x and 4.6.0 QML layouts).
 
 .DESCRIPTION
   On Windows Traktor loads its controller QML from "<Traktor folder>\Resources64\qml", NOT from "Resources".
@@ -52,11 +52,25 @@ if (Get-Process -Name "Traktor Pro 4" -ErrorAction SilentlyContinue) {
 
 if ($MakeCopy) {
   $target = Join-Path (Split-Path $TraktorDir -Parent) $CopyName
+  if (Test-Path $target) {
+    $copyExe = Join-Path $target "Traktor Pro 4.exe"
+    $copyVersion = if (Test-Path $copyExe) { ((Get-Item $copyExe).VersionInfo.ProductVersion -replace '\s+', '.').Trim('.') } else { "" }
+    if ($copyVersion -ne $version) {
+      # The copy is an older Traktor (e.g. 4.5.1 while the original is now 4.6.0): keep it under a versioned name.
+      $old = "$target $copyVersion"
+      if (Test-Path $old) {
+        Write-Host "'$old' already exists. Move or delete it and run again." -ForegroundColor Red
+        exit 1
+      }
+      Write-Host "Existing copy is Traktor $copyVersion; keeping it as '$old'."
+      Rename-Item $target (Split-Path $old -Leaf)
+    } else {
+      Write-Host "Using existing copy '$target'."
+    }
+  }
   if (-not (Test-Path $target)) {
     Write-Host "Copying Traktor to '$target' ..."
     Copy-Item $TraktorDir $target -Recurse
-  } else {
-    Write-Host "Using existing copy '$target'."
   }
   $TraktorDir = $target
 }

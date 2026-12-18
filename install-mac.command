@@ -96,6 +96,11 @@ install_into() {  # install_into APP
   say "Copiando UNIA MOD en: $qml"
   if ! copy_tree "$MOD_QML" "$qml"; then app_management_help; return 1; fi
   if [ ! -f "$qml/$MOD_MARKER" ]; then err "La copia no se completo."; return 1; fi
+  if grep -q 'MasterTempo.coarse"; enabled: !shift' "$qml/CSI/S5/Mixer.qml" 2>/dev/null; then
+    ok "S5 master tempo: de a 1 BPM (con Shift, fino)."
+  else
+    err "Aviso: CSI/S5/Mixer.qml no tiene el cambio del master tempo (1 BPM)."
+  fi
   ok "UNIA MOD instalado en \"$1\"."
 }
 
@@ -105,15 +110,28 @@ do_install() {  # do_install copia|original
   if [ -z "$orig" ]; then err "No encuentro Traktor Pro 4.app en $APPS_DIR."; return 1; fi
   ver="$(app_version "$orig")"
   say "Traktor encontrado: $orig (version $ver)"
-  case "$ver" in 4.5*) ;; *) say "Aviso: este paquete fue preparado y revisado para Traktor 4.5.x.";; esac
+  case "$ver" in 4.5*|4.6*) ;; *) say "Aviso: este paquete fue preparado y revisado para Traktor 4.5.x y 4.6.x.";; esac
 
   ensure_backup "$orig" || return 1
 
   if [ "$1" = "copia" ]; then
     target="$(dirname "$orig")/$COPY_NAME"
     if [ -d "$target" ]; then
-      say "Uso la copia existente: $target"
-    else
+      local cver; cver="$(app_version "$target")"
+      if [ "$cver" != "$ver" ]; then
+        # La copia es de otra version de Traktor (p. ej. 4.5.1 y el original ya es 4.6.0):
+        # se guarda con la version en el nombre y se crea una copia nueva del original.
+        local old; old="$(dirname "$orig")/${COPY_NAME%.app} $cver.app"
+        say "La copia existente es Traktor $cver; el original es $ver."
+        say "La guardo como: $old"
+        S="$(sudo_for "$(dirname "$orig")")"
+        if [ -e "$old" ]; then err "Ya existe $old. Movela o borrala y volve a ejecutar."; return 1; fi
+        $S mv "$target" "$old" || { app_management_help; return 1; }
+      else
+        say "Uso la copia existente: $target"
+      fi
+    fi
+    if [ ! -d "$target" ]; then
       say "Creando la copia \"$COPY_NAME\" (puede tardar un poco)..."
       S="$(sudo_for "$(dirname "$orig")")"
       if command -v ditto >/dev/null 2>&1; then

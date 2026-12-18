@@ -1,20 +1,22 @@
 # ![alt text](/logo.svg) Traktor 4 - Unia MOD
 
-> ## ✅ This fork is for Traktor Pro 4.5.1 (build 21 — shown as "4.5.121")
+> ## ✅ This fork is for Traktor Pro 4.5.1 (build 21 — shown as "4.5.121") and Traktor Pro 4.6.0
 >
-> Fork of [janiluuk/traktor4-unia-mod](https://github.com/janiluuk/traktor4-unia-mod), adapted to **Traktor Pro 4.5.1 build 21**.
-> All credit for UNIA MOD goes to the original authors; this fork only carries the fixes needed for that Traktor version.
+> Fork of [janiluuk/traktor4-unia-mod](https://github.com/janiluuk/traktor4-unia-mod), adapted to **Traktor Pro 4.5.1 build 21** and **4.6.0**.
+> All credit for UNIA MOD goes to the original authors; this fork only carries the fixes needed for those Traktor versions.
 >
 > **Tested:** macOS 13.7 · Traktor Pro 4.5.1 build 21 · Traktor Kontrol S5.
 > Other controllers and Windows have not been tested on real hardware with 4.5.1 (the Windows installer was only checked against a simulated install).
+> **Traktor 4.6.0:** checked by comparing its stock QML with 4.5.1 (only 5 files changed, plus the new CDJ-3000X mapping); not yet tested on hardware.
 >
 > **Changes vs. upstream**
 > - **S5: FX panel no longer gets stuck open.** The screen combined the touch overlay with `mapping.state.showFX1-4`, which the S5 mapping does not declare; the expression became `undefined` (`Unable to assign [undefined] to bool`) and the panel kept its last value.
 > - **S5: master tempo knob moves 1 BPM per step**; hold Shift for fine (0.01 BPM) steps (upstream had it the other way round).
 > - **S5: DECK button no longer jumps back** to the previous deck (the stock and the mod's deck-button handlers were both active, so each press switched decks twice).
 > - **Pattern Player** is available again in the FX settings screen (Traktor 4.5 removed `app.traktor.settings.pro.plus.pattern_player`; a missing setting is now treated as enabled).
+> - **Traktor 4.6 CDJ-3000X:** the mod rewrites `CSI/Common/Pioneer` and `CSI/Common/CDJ` with its own API, which would break the new stock CDJ-3000X mapping. The fork ships that mapping unchanged except for its imports, which point at untouched copies of the stock 4.6 files (`CSI/Common/PioneerStock`, `CSI/Common/CDJStock`).
 > - **Browser icons** for the renamed `Beatport` / `Beatsource` nodes.
-> - **Installers:** `install-mac.command` (macOS, double-click; patches a copy named *Traktor Pro 4 UNIA*, backs up and can restore the stock qml) and `install-windows.ps1` (installs into `Resources64\qml`, the folder Traktor actually reads on Windows).
+> - **Installers:** `install-mac.command` (macOS, double-click; patches a copy named *Traktor Pro 4 UNIA*, backs up and can restore the stock qml; if the copy is from an older Traktor it keeps it as *Traktor Pro 4 UNIA <version>* and makes a fresh one) and `install-windows.ps1` (installs into `Resources64\qml`, the folder Traktor actually reads on Windows).
 >
 > Ready-to-use packages are on the [Releases](../../releases) page. Installer messages are in Spanish.
 

@@ -5,9 +5,9 @@
 > Fork of [janiluuk/traktor4-unia-mod](https://github.com/janiluuk/traktor4-unia-mod), adapted to **Traktor Pro 4.5.1 build 21** and **4.6.0**.
 > All credit for UNIA MOD goes to the original authors; this fork only carries the fixes needed for those Traktor versions.
 >
-> **Tested:** macOS 13.7 · Traktor Pro 4.5.1 build 21 · Traktor Kontrol S5.
-> Other controllers and Windows have not been tested on real hardware with 4.5.1 (the Windows installer was only checked against a simulated install).
-> **Traktor 4.6.0:** checked by comparing its stock QML with 4.5.1 (only 5 files changed, plus the new CDJ-3000X mapping); not yet tested on hardware.
+> **Tested:** macOS 13.7 · Traktor Pro 4.5.1 build 21 and 4.6.0 · Traktor Kontrol S5.
+> Other controllers and Windows have not been tested on real hardware (the Windows installer was only checked against a simulated install).
+> **Traktor 4.6.0:** its stock QML differs from 4.5.1 in only 5 files plus the new CDJ-3000X mapping; tested with a Kontrol S5 on macOS 13.7.
 >
 > **Changes vs. upstream**
 > - **S5: FX panel no longer gets stuck open.** The screen combined the touch overlay with `mapping.state.showFX1-4`, which the S5 mapping does not declare; the expression became `undefined` (`Unable to assign [undefined] to bool`) and the panel kept its last value.

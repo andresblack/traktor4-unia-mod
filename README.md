@@ -13,6 +13,8 @@
 > - **S5: FX panel no longer gets stuck open.** The screen combined the touch overlay with `mapping.state.showFX1-4`, which the S5 mapping does not declare; the expression became `undefined` (`Unable to assign [undefined] to bool`) and the panel kept its last value.
 > - **S5: master tempo knob moves 1 BPM per step**; hold Shift for fine (0.01 BPM) steps (upstream had it the other way round).
 > - **S5: DECK button no longer jumps back** to the previous deck (the stock and the mod's deck-button handlers were both active, so each press switched decks twice).
+> - **S5: stem/slot selection is cleared when Traktor starts.** A selection left latched on pads 5-8 (Stems/Remix mode) survived a restart and made the browse push mute that stem instead of opening the browser.
+> - **S5: loading a track switches off FX 1 and FX 2** on that deck's mixer channel (FX 3/4 are left alone).
 > - **Pattern Player** is available again in the FX settings screen (Traktor 4.5 removed `app.traktor.settings.pro.plus.pattern_player`; a missing setting is now treated as enabled).
 > - **Traktor 4.6 CDJ-3000X:** the mod rewrites `CSI/Common/Pioneer` and `CSI/Common/CDJ` with its own API, which would break the new stock CDJ-3000X mapping. The fork ships that mapping unchanged except for its imports, which point at untouched copies of the stock 4.6 files (`CSI/Common/PioneerStock`, `CSI/Common/CDJStock`).
 > - **Browser icons** for the renamed `Beatport` / `Beatsource` nodes.

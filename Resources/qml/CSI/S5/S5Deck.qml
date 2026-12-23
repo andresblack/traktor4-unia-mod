@@ -177,6 +177,15 @@ Module {
     MappingPropertyDescriptor { id: slot2Selected; path: deckPropertiesPath + ".slot_selector_mode.2"; type: MappingPropertyDescriptor.Boolean; value: false; onValueChanged: { updateFooterSelectedSlot() } }
     MappingPropertyDescriptor { id: slot3Selected; path: deckPropertiesPath + ".slot_selector_mode.3"; type: MappingPropertyDescriptor.Boolean; value: false; onValueChanged: { updateFooterSelectedSlot() } }
     MappingPropertyDescriptor { id: slot4Selected; path: deckPropertiesPath + ".slot_selector_mode.4"; type: MappingPropertyDescriptor.Boolean; value: false; onValueChanged: { updateFooterSelectedSlot() } }
+    // MOD: a latched stem/slot selection survives a Traktor restart and silently turns the browse push
+    // into "mute stem", so the browser seems dead on that deck. Clear it on start (see also S5Side.initializeModule).
+    function clearSlotSelection() {
+        slot1Selected.value = false
+        slot2Selected.value = false
+        slot3Selected.value = false
+        slot4Selected.value = false
+    }
+    Timer { id: clearSlotsOnStart; interval: 2000; running: true; repeat: false; onTriggered: clearSlotSelection() }
     MappingPropertyDescriptor { id: slotState; path: deckPropertiesPath + ".slot_selector_mode.any"; type: MappingPropertyDescriptor.Boolean; value: slot1Selected.value || slot2Selected.value || slot3Selected.value || slot4Selected.value;
         onValueChanged: {
             if (!slotState.value) {

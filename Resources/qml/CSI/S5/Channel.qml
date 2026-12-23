@@ -57,6 +57,15 @@ Module
 
   AppProperty { id: fxMode; path: "app.traktor.fx.4fx_units" }
 
+  // MOD: loading a track into this channel's deck switches off the channel's FX 1 and FX 2 assign buttons
+  // (FX 3/4, reached with Shift in 4-unit mode, are left alone).
+  AppProperty { id: fxAssign1; path: app_prefix + "fx.assign.1" }
+  AppProperty { id: fxAssign2; path: app_prefix + "fx.assign.2" }
+  AppProperty {
+    path: "app.traktor.decks." + channel.number + ".is_loaded_signal"
+    onValueChanged: { fxAssign1.value = false; fxAssign2.value = false }
+  }
+
   WiresGroup
   {
     enabled: !channel.shift || (fxMode.value == FxMode.TwoFxUnits)

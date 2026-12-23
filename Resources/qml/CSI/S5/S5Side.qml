@@ -104,6 +104,7 @@ Module {
 //------------------------------------------------------------------------------------------------------------------
 
     function initializeModule() {
+        deckA.clearSlotSelection(); deckB.clearSlotSelection(); deckC.clearSlotSelection(); deckD.clearSlotSelection()
         focusedDeck().padsMode = focusedDeck().defaultPadsMode()
         unfocusedDeck().padsMode = unfocusedDeck().defaultPadsMode()
         activePadsMode.value = focusedDeck().padsMode
